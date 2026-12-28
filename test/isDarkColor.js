@@ -3,6 +3,13 @@ var expect = require('chai').expect;
 var isDarkColor = require('../src/isDarkColor').isDarkColor
 
 describe('isDarkColor', function() {
+  it('returns false for missing and invalid inputs', function() {
+    [null, undefined, 123456, '', '#zzzzzz'].forEach(function(color) {
+      expect(isDarkColor(color)).to.equal(false)
+      expect(isDarkColor(color, {override: {'#ffffff': true}})).to.equal(false)
+    })
+  })
+
   describe('testing dark colors', function() {
     it('should return true for black', function() {
       var color = '#000000';
